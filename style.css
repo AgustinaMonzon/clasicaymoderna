@@ -19,9 +19,8 @@
 
 body {
     background-color: #000;
-    color: #fff;
+    color: var(--texto-principal);
     font-family: 'Roboto', sans-serif;
-    margin: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -36,7 +35,7 @@ body {
     border-radius: 20px;
     overflow: hidden;
     text-align: center;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
 }
 
 .header-image-container {
@@ -45,27 +44,27 @@ body {
     line-height: 0;
 }
 
-.main-photo { 
-    width: 100%; 
-    display: block; 
+.main-photo {
+    width: 100%;
+    display: block;
 }
 
 .fade-overlay {
     position: absolute;
-    bottom: 0; 
-    left: 0; 
-    width: 100%; 
-    height: 45%; 
-    background: linear-gradient(to bottom, rgba(10,10,10,0) 0%, #0a0a0a 100%);
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 45%;
+    background: linear-gradient(to bottom, rgba(10, 10, 10, 0) 0%, #0a0a0a 100%);
 }
 
 h1.logo-text {
     font-family: 'Playfair Display', serif;
-    color: var(--acento); 
+    color: var(--acento);
     font-size: 1.8rem;
     letter-spacing: 2px;
     margin: 10px 0 5px;
-    position: relative; 
+    position: relative;
     z-index: 2;
 }
 
@@ -105,12 +104,13 @@ h1.logo-text {
 .booking-form h3 {
     margin-top: 0;
     color: var(--texto-principal);
-    font-size: 1.8rem; 
-  font-family: 'Cormorant Garamond', serif; 
+    font-size: 1.8rem;
+    font-family: 'Cormorant Garamond', 'Playfair Display', serif;
     font-style: italic;
-    font-weight: 400; 
+    font-weight: 400;
     margin-bottom: 20px;
 }
+
 .form-group {
     text-align: left;
     margin-bottom: 15px;
@@ -126,7 +126,8 @@ h1.logo-text {
     font-weight: 600;
 }
 
-select {
+select,
+input[type="date"].input-field {
     width: 100%;
     padding: 15px;
     background: var(--fondo-input);
@@ -136,31 +137,44 @@ select {
     font-family: 'Roboto', sans-serif;
     font-size: 1rem;
     cursor: pointer;
+    transition: border-color 0.25s ease;
 }
 
-select:focus {
+input[type="date"].input-field {
+    color-scheme: dark;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+select:focus,
+input[type="date"].input-field:focus {
     outline: none;
     border-color: var(--acento);
+}
+
+input[type="date"].input-field::-webkit-calendar-picker-indicator {
+    filter: invert(0.62) sepia(0.35) saturate(1.4) hue-rotate(355deg);
+    cursor: pointer;
 }
 
 #btnWhatsapp {
     background-color: var(--acento);
     color: #000;
     border: none;
-    padding: 20px;
+    padding: 18px 20px;
     border-radius: 50px;
     width: 100%;
     font-weight: 600;
-    font-size: 1.1rem;
+    font-size: 1.05rem;
     cursor: pointer;
-    transition: 0.3s;
+    transition: background-color 0.3s ease, transform 0.2s ease, opacity 0.2s ease;
     display: flex;
     justify-content: center;
     align-items: center;
     gap: 10px;
 }
 
-#btnWhatsapp:hover {
+#btnWhatsapp:hover:not(:disabled) {
     background-color: var(--acento-hover);
     transform: translateY(-2px);
 }
@@ -187,9 +201,9 @@ select:focus {
     font-size: 1.1rem;
     font-family: 'Playfair Display', serif;
     font-style: italic;
-    margin: 10px auto 25px;
+    margin: 16px auto 25px;
     display: block;
-    transition: all 0.3s ease;
+    transition: background-color 0.3s ease, transform 0.2s ease;
 }
 
 #toggle-review-form:hover {
@@ -246,18 +260,24 @@ select:focus {
     gap: 10px;
 }
 
-.star { 
-    color: #333; 
-    transition: 0.2s; 
-    padding: 0 3px; 
+.star {
+    color: #333;
+    transition: color 0.2s ease;
+    padding: 0 3px;
     cursor: pointer;
 }
 
-.star:hover, 
-.star:hover ~ .star, 
-.star.active, 
+.star:hover,
+.star:hover ~ .star,
+.star.active,
 .star.active ~ .star {
     color: #f1c40f;
+}
+
+.reviews-display h4 {
+    color: var(--texto-principal);
+    font-weight: 500;
+    margin-bottom: 14px;
 }
 
 .resena-card {
@@ -290,6 +310,29 @@ select:focus {
     font-style: italic;
 }
 
+#btnEnviarReseña {
+    background-color: var(--acento);
+    color: #000;
+    border: none;
+    padding: 18px 20px;
+    border-radius: 50px;
+    width: 100%;
+    font-weight: 600;
+    font-size: 1.05rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 15px;
+}
+
+#btnEnviarReseña:hover {
+    background-color: var(--acento-hover);
+    transform: translateY(-2px);
+}
+
+/* ==================== FOOTER / FIRMA ==================== */
 .site-footer {
     width: 100%;
     max-width: 450px;
@@ -306,7 +349,7 @@ select:focus {
     font-family: 'Playfair Display', serif;
     font-style: italic;
     color: var(--acento);
-    font-size: 1.00rem;
+    font-size: 1rem;
     line-height: 1.5;
     margin-bottom: 12px;
     text-align: center;
@@ -332,85 +375,95 @@ select:focus {
     width: 20px;
     height: 20px;
     display: block;
+    transition: filter 0.25s ease;
 }
 
 .nombre-firma {
-    color: #888 !important;
+    color: #888;
     text-transform: uppercase;
     letter-spacing: 2.5px;
     font-size: 0.8rem;
     font-family: 'Roboto', sans-serif;
-    transition: 0.3s ease;
+    transition: color 0.3s ease, letter-spacing 0.3s ease;
 }
 
 .signature-link:hover .nombre-firma {
-    color: var(--acento) !important;
+    color: var(--acento);
     letter-spacing: 3px;
 }
 
 .signature-link:hover .ig-icon {
-    filter: brightness(1.1);
-}
-#btnEnviarReseña {
-    background-color: var(--acento); /* El color dorado de la barbería */
-    color: #000; 
-    border: none; 
-    padding: 20px; /* Tamaño robusto igual al de Nanina */
-    border-radius: 50px; /* Forma redondeada */
-    width: 100%; 
-    font-weight: 600; 
-    font-size: 1.1rem;
-    cursor: pointer; 
-    transition: 0.3s;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin-top: 15px; /* Espacio con el textarea */
+    filter: brightness(1.15);
 }
 
-#btnEnviarReseña:hover {
-    background-color: var(--acento-hover);
-    transform: translateY(-2px);
-}
+/* ==================== RESPONSIVE ==================== */
 @media (max-width: 480px) {
-    body { padding: 15px 10px 0; }
-    .booking-card { border-radius: 20px; }
-    h1.logo-text { font-size: 1.6rem; }
-    .subtitle { font-size: 0.85rem; margin-bottom: 15px; }
-    .info-box { padding: 0 15px; margin-bottom: 20px; }
-    .booking-form { padding: 35px 25px; margin: 0 15px 30px; }
-    .booking-form h3 { font-size: 1.8rem; }
-    .reviews-form { padding: 35px 25px; margin: 0 15px 30px; }
-    .resena-card { padding: 18px; margin: 0 15px 15px; }
+    body {
+        padding: 15px 10px 0;
+    }
+
+    .booking-card {
+        border-radius: 20px;
+    }
+
+    h1.logo-text {
+        font-size: 1.6rem;
+    }
+
+    .subtitle {
+        font-size: 0.85rem;
+        margin-bottom: 15px;
+    }
+
+    .info-box {
+        padding: 0 15px;
+        margin-bottom: 20px;
+    }
+
+    .booking-form {
+        padding: 30px 20px;
+        margin: 0 12px 25px;
+    }
+
+    .booking-form h3 {
+        font-size: 1.75rem;
+    }
+
+    .reviews-form {
+        padding: 30px 20px;
+        margin: 0 12px 25px;
+    }
+
+    .resena-card {
+        padding: 16px;
+        margin: 0 12px 14px;
+    }
 
     #btnWhatsapp {
-        background-color: #3A3030;
-        color: #FFFFFF;
+        background-color: #3a3030;
+        color: var(--texto-principal);
         font-size: 1rem;
         font-weight: 500;
-        text-transform: none;
         letter-spacing: 0.5px;
         padding: 17px 20px;
-        border-radius: 50px;
         gap: 8px;
     }
-    #btnWhatsapp:hover { background-color: #a67c52; }
+
+    #btnWhatsapp:hover:not(:disabled) {
+        background-color: var(--acento);
+        color: #000;
+    }
 
     .history-text {
-        font-family: 'Playfair Display', serif;
-        font-style: italic;
-        font-size: 1.25rem;
+        font-size: 1.15rem;
         line-height: 1.45;
-        color: #a67c52;
-        margin-bottom: 15px;
         padding: 0 10px;
     }
 
     .nombre-firma {
-        font-size: 0.9rem;
-        letter-spacing: 1.5px;
-        font-weight: 400;
-        color: #a67c52;
+        font-size: 0.85rem;
+        letter-spacing: 1.8px;
+        color: var(--acento);
     }
 
     .ig-icon {
@@ -420,14 +473,19 @@ select:focus {
 }
 
 @media (max-width: 360px) {
-    h1.logo-text { font-size: 1.4rem; }
-    .booking-form h3 { font-size: 1.5rem; }
-    select, .reviews-form input, .reviews-form textarea {
+    h1.logo-text {
+        font-size: 1.4rem;
+    }
+
+    .booking-form h3 {
+        font-size: 1.5rem;
+    }
+
+    select,
+    input[type="date"].input-field,
+    .reviews-form input,
+    .reviews-form textarea {
         font-size: 0.95rem;
         padding: 13px;
     }
-}
-#btnEnviarReseña {
-    padding: 17px 20px;
-    font-size: 1rem;
 }
