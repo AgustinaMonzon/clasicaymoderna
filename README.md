@@ -14,7 +14,7 @@ Sitio web desarrollado para Clásica & Moderna, una peluquería masculina ubicad
 ### Mobile
 **<p align="center">
   <img src="fotos/mobile.jpeg" alt="Clásica & Moderna en dispositivos móviles" width="280">
-</p>**
+</p>
 
 ### Sistema de reseñas
 <p align="center">
